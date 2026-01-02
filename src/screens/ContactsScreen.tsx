@@ -123,14 +123,7 @@ const ContactsScreen = ({ navigation }: Props) => {
         </View>
       </View>
 
-      <View style={styles.mapPlaceholder}>
-        <Text style={{ fontSize: 40, color: '#999' }}>📍</Text>
-        <Text style={styles.mapText}>Carte des agences</Text>
-        <Text style={styles.mapSubtext}>Trouvez l'agence la plus proche de chez vous</Text>
-        <TouchableOpacity style={styles.mapButton}>
-          <Text style={styles.mapButtonText}>Voir sur la carte</Text>
-        </TouchableOpacity>
-      </View>
+      {/* Map placeholder removed as requested */}
     </ScrollView>
   );
 };

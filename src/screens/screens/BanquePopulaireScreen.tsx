@@ -3,7 +3,8 @@ import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, RefreshCon
 import WebView from 'react-native-webview';
 import { useNavigation } from '@react-navigation/native';
 
-const { width } = Dimensions.get('window');
+// Guard Dimensions in case environment doesn't provide it at runtime
+const windowWidth = (Dimensions as any)?.get?.('window')?.width ?? 360;
 const LOAD_TIMEOUT = 15000; // 15 seconds timeout
 
 const BanquePopulaireScreen = () => {
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     borderBottomColor: '#f0f0f0',
   },
   logo: {
-    width: width * 0.6,
+    width: windowWidth * 0.6,
     height: 50,
   },
   webviewContainer: {

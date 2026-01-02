@@ -13,8 +13,12 @@ import {
   TextStyle,
   ActivityIndicator,
   Switch,
+  ImageBackground,
+  Image,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+const LogoBCP = require('../assets/images/Logo_BCP.svg.png');
+const backgroundImage = require('../assets/images/imageBackground.png');
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { RootStackParamList } from '../types/navigation';
@@ -45,14 +49,14 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      Alert.alert('Error', 'Please enter both username and password');
+      Alert.alert(t('errorTitle'), t('loginMissingFields'));
       return;
     }
     try {
       await login(email, password);
     } catch (error) {
       console.error('Login failed:', error);
-      Alert.alert('Error', 'Login failed. Please check your credentials and try again.');
+      Alert.alert(t('errorTitle'), t('loginFailed'));
     }
   };
 
@@ -78,8 +82,21 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
-      <View style={[styles.background, { backgroundColor }]}> 
+    <ImageBackground 
+      source={backgroundImage}
+      style={{ flex: 1 }}
+      resizeMode="cover"
+    >
+      <View style={styles.background}>
+        {/* Logo */}
+        <View style={styles.logoContainer}>
+          <Image 
+            source={LogoBCP} 
+            style={{width: 200, height: 100}} 
+            resizeMode="contain"
+          />
+        </View>
+        
         {/* Language Switch */}
         <View style={styles.languageSwitchContainer}>
           <TouchableOpacity
@@ -87,7 +104,7 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
             onPress={toggleLanguageDropdown}
           >
             <Text style={styles.languageText}>
-              {languageMap[language].flag} {languageMap[language].label} ▼
+              {languageMap[language].label} ▼
             </Text>
           </TouchableOpacity>
 
@@ -105,7 +122,7 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
                     onPress={() => handleLanguageSelect(key)}
                   >
                     <Text style={styles.languageText}>
-                      {lang.flag} {lang.label}
+                      {lang.label}
                     </Text>
                   </TouchableOpacity>
                 );
@@ -114,10 +131,7 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
           )}
         </View>
 
-        {/* Logo */}
-        <View style={styles.logoContainer}>
-          <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#7e4a46' }}>BCP Bank</Text>
-        </View>
+        
 
         {/* Login Form */}
         <View style={styles.blurContainer}>
@@ -125,7 +139,7 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
           <View style={styles.inputWrapper}>
             <TextInput
               style={styles.input}
-              placeholder="Username"
+              placeholder={t('username')}
               value={email}
               onChangeText={setEmail}
               autoCapitalize="none"
@@ -148,7 +162,7 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
               onPress={() => setShowPassword(!showPassword)}
               style={styles.eyeIcon}
             >
-              <Text style={styles.eyeText}>{showPassword ? 'Hide' : 'Show'}</Text>
+              <Text style={styles.eyeText}>{showPassword ? t('hide') : t('show')}</Text>
             </TouchableOpacity>
           </View>
 
@@ -214,17 +228,21 @@ const LoginScreen: React.FC<LoginScreenProps> = (): React.ReactElement => {
           <Text style={styles.tabLabel}>{t('tabLabels')[2]}</Text>
         </TouchableOpacity>
       </View>
-    </View>
+    </ImageBackground>
   );
 };
 
 interface LanguageOption {
   label: string;
-  flag: string;
 }
 
 interface Styles {
   background: ViewStyle;
+  logoImage: {
+    width: number;
+    height: number;
+    resizeMode?: 'cover' | 'contain' | 'stretch' | 'repeat' | 'center';
+  };
   languageSwitch: ViewStyle;
   languageSwitchContainer: ViewStyle;
   languageButton: ViewStyle;
@@ -260,7 +278,7 @@ const styles = StyleSheet.create<Styles>({
   },
   // Links visible and styled
   link: {
-    color: '#7e4a46',
+    color: '#000000',
     fontSize: 14,
     textDecorationLine: 'underline',
     fontWeight: '600',
@@ -347,13 +365,18 @@ const styles = StyleSheet.create<Styles>({
   },
   logoContainer: {
     alignItems: 'center',
-    marginBottom: 10,
+    marginBottom: 30,
+    marginTop: -80,
+  },
+  logoImage: {
+    width: 200,
+    height: 100,
   },
   blurContainer: {
     borderRadius: 15,
     padding: 25,
     marginVertical: 20,
-    backgroundColor: '#ffffff',
+    backgroundColor: 'rgba(255, 255, 255, 0.75)',
     width: '90%',
     maxWidth: 400,
     alignSelf: 'center',
@@ -366,7 +389,7 @@ const styles = StyleSheet.create<Styles>({
   inputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
+    backgroundColor: 'rgba(255, 255, 255, 0.85)',
     borderRadius: 10,
     paddingHorizontal: 15,
     marginBottom: 15,

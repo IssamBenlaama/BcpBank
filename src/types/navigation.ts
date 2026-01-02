@@ -19,7 +19,8 @@ export type ServicesStackParamList = {
   CoursDeDevise: undefined;
   CoursDesValeurs: undefined;
   CurrencyDetail: { currency: Currency };
-  CurrencyChart: { currencyCode: string };
+  // Accept either a currency code or the full currency object
+  CurrencyChart: { currencyCode?: string; currency?: Currency };
   BanquePopulaire: undefined;
   AlertesPrix: undefined;
 };

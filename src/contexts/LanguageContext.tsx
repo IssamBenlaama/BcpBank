@@ -88,6 +88,254 @@ const translations: Translations = {
     fr: 'Fermé',
     ar: 'مغلق',
   },
+  // Common UI
+  errorTitle: {
+    en: 'Error',
+    fr: 'Erreur',
+    ar: 'خطأ',
+  },
+  cancel: {
+    en: 'Cancel',
+    fr: 'Annuler',
+    ar: 'إلغاء',
+  },
+  settings: {
+    en: 'Settings',
+    fr: 'Paramètres',
+    ar: 'الإعدادات',
+  },
+  later: {
+    en: 'Later',
+    fr: 'Plus tard',
+    ar: 'لاحقًا',
+  },
+  activate: {
+    en: 'Activate',
+    fr: 'Activer',
+    ar: 'تفعيل',
+  },
+  deny: {
+    en: 'Deny',
+    fr: 'Refuser',
+    ar: 'رفض',
+  },
+  openSettings: {
+    en: 'Open Settings',
+    fr: 'Ouvrir les paramètres',
+    ar: 'فتح الإعدادات',
+  },
+  // Location/Agencies specific
+  locationRequiredTitle: {
+    en: 'Location Required',
+    fr: 'Localisation requise',
+    ar: 'الموقع مطلوب',
+  },
+  locationRequiredDescription: {
+    en: 'Enable your location to see the nearest Banque Populaire agencies.',
+    fr: 'Activez votre position pour voir les agences Banque Populaire les plus proches de vous.',
+    ar: 'فعّل موقعك لعرض أقرب وكالات البنك الشعبي.',
+  },
+  enableLocation: {
+    en: 'Enable Location',
+    fr: 'Activer la localisation',
+    ar: 'تفعيل الموقع',
+  },
+  permissionTitle: {
+    en: 'Location Permission',
+    fr: 'Autorisation de localisation',
+    ar: 'إذن الموقع',
+  },
+  permissionMessage: {
+    en: 'Enable your location to view the nearest agencies.',
+    fr: 'Activez votre position pour voir les agences les plus proches de vous.',
+    ar: 'فعّل موقعك لعرض أقرب الوكالات.',
+  },
+  permissionRequiredTitle: {
+    en: 'Permission Required',
+    fr: 'Autorisation requise',
+    ar: 'الإذن مطلوب',
+  },
+  permissionRequiredMessage: {
+    en: 'Please enable location access in the app settings to view nearby agencies.',
+    fr: 'Veuillez activer l\'accès à la localisation dans les paramètres de l\'application pour afficher les agences à proximité.',
+    ar: 'يرجى تفعيل الوصول إلى الموقع في إعدادات التطبيق لعرض الوكالات القريبة.',
+  },
+  useWithoutLocation: {
+    en: 'Use without location',
+    fr: 'Utiliser sans localisation',
+    ar: 'الاستخدام بدون موقع',
+  },
+  locationErrorTitle: {
+    en: 'Location Error',
+    fr: 'Erreur de localisation',
+    ar: 'خطأ في الموقع',
+  },
+  locationErrorCannotGetPosition: {
+    en: 'Unable to get your position',
+    fr: 'Impossible d\'obtenir votre position',
+    ar: 'غير قادر على الحصول على موقعك',
+  },
+  locationErrorPermissionDenied: {
+    en: 'Location permission denied. Please enable location in settings.',
+    fr: 'Permission de localisation refusée. Veuillez activer la localisation dans les paramètres.',
+    ar: 'تم رفض إذن الموقع. يرجى تفعيل الموقع في الإعدادات.',
+  },
+  locationErrorUnavailable: {
+    en: 'Location unavailable. Ensure GPS is enabled and you have internet connection.',
+    fr: 'Position indisponible. Vérifiez que le GPS est activé et que vous avez une connexion internet.',
+    ar: 'الموقع غير متاح. تأكد من تفعيل GPS وتوفر اتصال بالإنترنت.',
+  },
+  locationErrorTimeout: {
+    en: 'Location request timed out. Check your connection and try again.',
+    fr: 'La recherche de localisation a pris trop de temps. Vérifiez votre connexion et réessayez.',
+    ar: 'انتهت مهلة طلب الموقع. تحقق من الاتصال وحاول مرة أخرى.',
+  },
+  errorCannotMakeCall: {
+    en: 'Unable to place a call',
+    fr: 'Impossible de passer un appel téléphonique',
+    ar: 'غير قادر على إجراء مكالمة هاتفية',
+  },
+  errorCannotOpenMaps: {
+    en: 'Unable to open the maps application',
+    fr: 'Impossible d\'ouvrir l\'application de cartes',
+    ar: 'غير قادر على فتح تطبيق الخرائط',
+  },
+  availableServicesTitle: {
+    en: 'Available services:',
+    fr: 'Services disponibles:',
+    ar: 'الخدمات المتاحة:',
+  },
+  banquePopulaire: {
+    en: 'Banque Populaire',
+    fr: 'Banque Populaire',
+    ar: 'البنك الشعبي',
+  },
+  regionalOffice: {
+    en: 'Regional Office',
+    fr: 'Direction Régionale',
+    ar: 'الإدارة الجهوية',
+  },
+  call: {
+    en: 'Call',
+    fr: 'Appeler',
+    ar: 'اتصال',
+  },
+  directions: {
+    en: 'Directions',
+    fr: 'Itinéraire',
+    ar: 'الاتجاهات',
+  },
+  'feature.closestAgency': {
+    en: 'Quickly find the closest agency',
+    fr: 'Trouvez rapidement l\'agence la plus proche',
+    ar: 'اعثر بسرعة على أقرب وكالة',
+  },
+  'feature.openingHoursRealtime': {
+    en: 'See opening hours in real time',
+    fr: 'Voir les horaires d\'ouverture en temps réel',
+    ar: 'عرض ساعات العمل في الوقت الفعلي',
+  },
+  'feature.getDirections': {
+    en: 'Get directions to the agency',
+    fr: 'Obtenir l\'itinéraire vers l\'agence',
+    ar: 'الحصول على الاتجاهات إلى الوكالة',
+  },
+  servicesTitle: {
+    en: 'Services',
+    fr: 'Services',
+    ar: 'الخدمات',
+  },
+  // Login-related
+  username: {
+    en: 'Username',
+    fr: 'Nom d\'utilisateur',
+    ar: 'اسم المستخدم',
+  },
+  password: {
+    en: 'Password',
+    fr: 'Mot de passe',
+    ar: 'كلمة المرور',
+  },
+  rememberMe: {
+    en: 'Remember me',
+    fr: 'Se souvenir de moi',
+    ar: 'تذكرني',
+  },
+  forgotPassword: {
+    en: 'Forgot Password?',
+    fr: 'Mot de passe oublié ?',
+    ar: 'هل نسيت كلمة المرور؟',
+  },
+  signup: {
+    en: 'Sign Up',
+    fr: 'S\'inscrire',
+    ar: 'إنشاء حساب',
+  },
+  login: {
+    en: 'Login',
+    fr: 'Se connecter',
+    ar: 'تسجيل الدخول',
+  },
+  show: {
+    en: 'Show',
+    fr: 'Afficher',
+    ar: 'إظهار',
+  },
+  hide: {
+    en: 'Hide',
+    fr: 'Masquer',
+    ar: 'إخفاء',
+  },
+  loginMissingFields: {
+    en: 'Please enter both username and password',
+    fr: 'Veuillez saisir le nom d\'utilisateur et le mot de passe',
+    ar: 'يرجى إدخال اسم المستخدم وكلمة المرور',
+  },
+  loginFailed: {
+    en: 'Login failed. Please check your credentials and try again.',
+    fr: 'Échec de la connexion. Veuillez vérifier vos identifiants et réessayer.',
+    ar: 'فشل تسجيل الدخول. يرجى التحقق من بيانات الاعتماد والمحاولة مرة أخرى.',
+  },
+  'service.coursDevise.title': {
+    en: 'Exchange Rates',
+    fr: 'Cours de Devise',
+    ar: 'أسعار الصرف',
+  },
+  'service.coursDevise.subtitle': {
+    en: 'Track currencies in real time and convert instantly',
+    fr: 'Suivez les devises en temps réel et convertissez instantanément',
+    ar: 'تابع العملات لحظيًا وقم بالتحويل فورًا',
+  },
+  'service.coursDesValeurs.title': {
+    en: 'Market Values',
+    fr: 'Cours des Valeurs',
+    ar: 'قيم السوق',
+  },
+  'service.coursDesValeurs.subtitle': {
+    en: 'Track market values in real time and visualize trends',
+    fr: 'Suivez les valeurs du marché en temps réel et visualisez les tendances',
+    ar: 'تابع قيم السوق لحظيًا وشاهد الاتجاهات',
+  },
+  'service.banquePopulaire.title': {
+    en: 'Banque Populaire',
+    fr: 'Banque Populaire',
+    ar: 'البنك الشعبي',
+  },
+  'service.banquePopulaire.subtitle': {
+    en: 'Access the official Banque Populaire page',
+    fr: 'Accédez à la page officielle de la Banque Populaire',
+    ar: 'الوصول إلى الصفحة الرسمية للبنك الشعبي',
+  },
+  'service.alertesPrix.title': {
+    en: 'Price Alerts',
+    fr: 'Alertes Prix',
+    ar: 'تنبيهات الأسعار',
+  },
+  'service.alertesPrix.subtitle': {
+    en: 'Receive notifications for price thresholds',
+    fr: 'Recevez des notifications pour les seuils des prix',
+    ar: 'استقبل إشعارات عند تجاوز حدود الأسعار',
+  },
 };
 
 type LanguageContextType = {
@@ -99,12 +347,10 @@ type LanguageContextType = {
   languages: {
     [key: string]: {
       label: string;
-      flag: string;
     };
   };
   // Add missing properties that are used in the implementation
   label?: string;
-  flag?: string;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -114,7 +360,7 @@ type LanguageProviderProps = {
 };
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
-  const [currentLanguage, setCurrentLanguage] = useState<Language>('en');
+  const [currentLanguage, setCurrentLanguage] = useState<Language>('fr');
   const [isRTL, setIsRTL] = useState(false);
   // Remove direct use of useNavigation here as it's not available in the context provider
   // We'll handle navigation through callbacks instead
@@ -128,22 +374,10 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
           setCurrentLanguage(savedLanguage as Language);
           setIsRTL(savedLanguage === 'ar');
         } else {
-          // If no saved language, use device locale
-          const deviceLocale = getDeviceLocale();
-          let deviceLanguage = 'en';
-          
-          // Extract language code (e.g., 'en' from 'en-US')
-          if (deviceLocale) {
-            deviceLanguage = deviceLocale.split('-')[0];
-          }
-          
-          const supportedLanguages: Language[] = ['en', 'fr', 'ar'];
-          const lang = supportedLanguages.includes(deviceLanguage as Language) 
-            ? deviceLanguage as Language 
-            : 'en';
-          
+          // If no saved language, default to French and persist it
+          const lang: Language = 'fr';
           setCurrentLanguage(lang);
-          setIsRTL(lang === 'ar');
+          setIsRTL(false);
           await AsyncStorage.setItem('@language', lang);
         }
       } catch (error) {
@@ -214,25 +448,10 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
     // Handle special cases
     if (key === 'languages') {
       return {
-        fr: { label: 'Français', flag: '🇫🇷' },
-        en: { label: 'English', flag: '🇬🇧' },
-        ar: { label: 'العربية', flag: '🇹🇳' },
+        fr: { label: 'Français' },
+        en: { label: 'English' },
+        ar: { label: 'العربية' },
       };
-    }
-    
-    // Handle hardcoded translations
-    const hardcodedTranslations: Record<string, string> = {
-      username: 'Username',
-      password: 'Password',
-      rememberMe: 'Remember me',
-      forgotPassword: 'Forgot Password?',
-      signup: 'Sign Up',
-      login: 'Login',
-      // Add more hardcoded translations here if needed
-    };
-    
-    if (hardcodedTranslations[key]) {
-      return hardcodedTranslations[key];
     }
     
     // Handle tab labels
@@ -268,9 +487,9 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
         isRTL,
         showLanguageConfirmation,
         languages: {
-          fr: { label: 'Français', flag: '🇫🇷' },
-          en: { label: 'English', flag: '🇬🇧' },
-          ar: { label: 'العربية', flag: '🇹🇳' },
+          fr: { label: 'Français' },
+          en: { label: 'English' },
+          ar: { label: 'العربية' },
         }
       }}
     >

@@ -1,19 +1,20 @@
-import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useMemo, useState } from 'react';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
+import { LineChart } from 'react-native-chart-kit';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ServicesStackParamList } from '../../types/navigation';
 
-// Sample data - you might want to fetch this from an API
-const currencyRates = [
-  { id: 1, currency: 'Dollar Américain', code: 'USD', buy: '9.80', sell: '9.90' },
-  { id: 2, currency: 'Euro', code: 'EUR', buy: '10.50', sell: '10.60' },
-  { id: 3, currency: 'Livre Sterling', code: 'GBP', buy: '12.30', sell: '12.50' },
-  { id: 4, currency: 'Dinar Algérien', code: 'DZD', buy: '0.072', sell: '0.075' },
-  { id: 5, currency: 'Dirham EAU', code: 'AED', buy: '2.67', sell: '2.70' },
-  { id: 6, currency: 'Dollar Canadien', code: 'CAD', buy: '7.20', sell: '7.30' },
-  { id: 7, currency: 'Franc CFA', code: 'XOF', buy: '0.016', sell: '0.017' },
-  { id: 8, currency: 'Yen Japonais', code: 'JPY', buy: '0.072', sell: '0.075' },
+// Instruments to display (example Moroccan market + a few globals)
+const INSTRUMENTS = [
+  { symbol: 'MASI', name: 'MASI Index' },
+  { symbol: 'IAM', name: 'Maroc Telecom' },
+  { symbol: 'ATW', name: 'Attijariwafa Bank' },
+  { symbol: 'BCP', name: 'Banque Populaire' },
+  { symbol: 'ADX', name: 'Addoha' },
+  { symbol: 'CFG', name: 'CFG Bank' },
+  { symbol: 'BMCE', name: 'BMCE Bank' },
+  { symbol: 'CRYPTO', name: 'BTC (Proxy)' },
 ];
 
 type NavigationProp = NativeStackNavigationProp<ServicesStackParamList, 'CoursDesValeurs'>;
@@ -26,34 +27,124 @@ const CoursDesValeursScreen = () => {
     year: 'numeric'
   });
 
+  // Deterministic synthetic series per symbol for a quick, nice UI
+  const seriesBySymbol = useMemo(() => {
+    const end = new Date();
+    const days = 14;
+    const toLabel = (d: Date) => `${d.getDate()}/${(d.getMonth() + 1).toString().padStart(2, '0')}`;
+    return INSTRUMENTS.reduce((acc: any, it) => {
+      // Seed from symbol + date
+      const seedStr = `${it.symbol}|${end.toISOString().slice(0,10)}`;
+      let seed = 0;
+      for (let i = 0; i < seedStr.length; i++) seed = (seed * 31 + seedStr.charCodeAt(i)) >>> 0;
+      const rand = () => { seed = (1664525 * seed + 1013904223) >>> 0; return (seed & 0xfffffff) / 0xfffffff; };
+      // Choose an anchor per symbol for realism
+      const anchors: Record<string, number> = { MASI: 11800, IAM: 125, ATW: 420, BCP: 300, ADX: 12, CFG: 120, BMCE: 180, CRYPTO: 700000 }; // crypto proxy in MAD
+      const base = anchors[it.symbol] ?? 100;
+      const labels: string[] = [];
+      const values: number[] = [];
+      let value = base * (0.98 + rand() * 0.04);
+      const trend = (rand() - 0.5) * (base * 0.01);
+      for (let i = days; i >= 0; i--) {
+        const d = new Date(end); d.setDate(end.getDate() - i);
+        labels.push(toLabel(d));
+        const noise = (rand() - 0.5) * (base * 0.005);
+        value = Math.max(0.0001, value + trend / (days + 1) + noise);
+        values.push(Number(value.toFixed(2)));
+      }
+      acc[it.symbol] = { labels, values };
+      return acc;
+    }, {} as Record<string, { labels: string[]; values: number[] }>);
+  }, []);
+
+  // Build items with last, change, changePct for sorting
+  const items = useMemo(() => {
+    return INSTRUMENTS.map((it) => {
+      const s = seriesBySymbol[it.symbol];
+      const vals = s?.values ?? [];
+      const last = vals[vals.length - 1] ?? 0;
+      const prev = vals[vals.length - 2] ?? last;
+      const change = last - prev;
+      const changePct = prev ? (change / prev) * 100 : 0;
+      return { ...it, last, change, changePct };
+    });
+  }, [seriesBySymbol]);
+
+  const [sortMode, setSortMode] = useState<'gainers'|'losers'|'name'>('gainers');
+  const sorted = useMemo(() => {
+    const clone = [...items];
+    if (sortMode === 'gainers') clone.sort((a,b) => b.changePct - a.changePct);
+    else if (sortMode === 'losers') clone.sort((a,b) => a.changePct - b.changePct);
+    else clone.sort((a,b) => a.symbol.localeCompare(b.symbol));
+    return clone;
+  }, [items, sortMode]);
+
+  const windowWidth = (Dimensions as any)?.get?.('window')?.width ?? 360;
+
   return (
     <View style={styles.container}>
-      {/* Date */}
       <Text style={styles.dateText}>Mise à jour le {currentDate}</Text>
 
-      {/* Table Header */}
-      <View style={styles.tableHeader}>
-        <Text style={[styles.headerText, { flex: 3 }]}>Devise</Text>
-        <Text style={[styles.headerText, { textAlign: 'right' }]}>Achat</Text>
-        <Text style={[styles.headerText, { textAlign: 'right' }]}>Vente</Text>
+      {/* Sort/Filter bar */}
+      <View style={styles.sortBar}>
+        <TouchableOpacity onPress={() => setSortMode('gainers')} style={[styles.sortBtn, sortMode==='gainers' && styles.sortBtnActive]}>
+          <Text style={[styles.sortText, sortMode==='gainers' && styles.sortTextActive]}>Gagnants</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setSortMode('losers')} style={[styles.sortBtn, sortMode==='losers' && styles.sortBtnActive]}>
+          <Text style={[styles.sortText, sortMode==='losers' && styles.sortTextActive]}>Perdants</Text>
+        </TouchableOpacity>
+        <TouchableOpacity onPress={() => setSortMode('name')} style={[styles.sortBtn, sortMode==='name' && styles.sortBtnActive]}>
+          <Text style={[styles.sortText, sortMode==='name' && styles.sortTextActive]}>A–Z</Text>
+        </TouchableOpacity>
       </View>
 
-      {/* List */}
-      <ScrollView style={styles.scrollView}>
-        {currencyRates.map((item) => (
-          <TouchableOpacity 
-            key={item.id} 
-            style={styles.currencyRow}
-            onPress={() => navigation.navigate('CurrencyDetail', { currency: item })}
-          >
-            <View style={styles.currencyInfo}>
-              <Text style={styles.currencyCode}>{item.code}</Text>
-              <Text style={styles.currencyName}>{item.currency}</Text>
+      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
+        {sorted.map((it) => {
+          const s = seriesBySymbol[it.symbol];
+          const labels = s.labels;
+          const data = s.values;
+          const color = it.change >= 0 ? '#4CAF50' : '#F44336';
+          const datasetColor = (opacity = 1) => (it.change >= 0 ? `rgba(76,175,80,${opacity})` : `rgba(244,67,54,${opacity})`);
+          return (
+            <View key={it.symbol} style={styles.card}>
+              <View style={styles.cardHeader}>
+                <View>
+                  <Text style={styles.symbol}>{it.symbol}</Text>
+                  <Text style={styles.name}>{it.name}</Text>
+                </View>
+                <View style={styles.rightCol}>
+                  <Text style={styles.last}>{it.last.toFixed(2)}</Text>
+                  <View style={[styles.pill, { backgroundColor: it.change >= 0 ? 'rgba(76,175,80,0.12)' : 'rgba(244,67,54,0.12)', borderColor: it.change >= 0 ? 'rgba(76,175,80,0.35)' : 'rgba(244,67,54,0.35)' }]}>
+                    <Text style={[styles.pillText, { color }]}>
+                      {it.change >= 0 ? '+' : ''}{it.change.toFixed(2)} ({it.changePct.toFixed(2)}%)
+                    </Text>
+                  </View>
+                </View>
+              </View>
+              <LineChart
+                data={{ labels: labels.map((l: string, i: number) => (i % 3 === 0 ? l : '')), datasets: [{ data, color: datasetColor }] }}
+                width={windowWidth - 32}
+                height={110}
+                chartConfig={{
+                  backgroundColor: '#fff',
+                  backgroundGradientFrom: '#fff',
+                  backgroundGradientTo: '#fff',
+                  decimalPlaces: 2,
+                  color: (opacity=1) => `rgba(0,0,0,${opacity})`,
+                  labelColor: (opacity=1) => `rgba(0,0,0,${opacity})`,
+                  propsForDots: { r: '0' },
+                }}
+                bezier
+                style={styles.chart}
+                withInnerLines={false}
+                withOuterLines={false}
+                withVerticalLabels={false}
+                yAxisLabel=""
+                yAxisSuffix=""
+              />
             </View>
-            <Text style={styles.rateText}>{item.buy}</Text>
-            <Text style={[styles.rateText, { color: '#2ecc71' }]}>{item.sell}</Text>
-          </TouchableOpacity>
-        ))}
+          );
+        })}
       </ScrollView>
     </View>
   );
@@ -64,55 +155,93 @@ export default CoursDesValeursScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#f5f7fa',
   },
   dateText: {
     padding: 16,
-    color: '#7f8c8d',
-    fontSize: 14,
-    backgroundColor: '#f8f9fa',
-  },
-  tableHeader: {
-    flexDirection: 'row',
-    padding: 12,
-    backgroundColor: '#f8f9fa',
-    borderBottomWidth: 1,
-    borderBottomColor: '#e0e0e0',
-  },
-  headerText: {
-    flex: 2,
-    fontWeight: '600',
-    color: '#7f8c8d',
-    fontSize: 14,
+    color: '#6b7280',
+    fontSize: 12,
+    backgroundColor: '#f5f7fa',
+    textAlign: 'center',
   },
   scrollView: {
     flex: 1,
+    paddingHorizontal: 16,
+    paddingTop: 8,
   },
-  currencyRow: {
+  sortBar: {
     flexDirection: 'row',
-    padding: 16,
-    borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    justifyContent: 'center',
     alignItems: 'center',
+    paddingHorizontal: 16,
+    gap: 8,
+    marginBottom: 8,
   },
-  currencyInfo: {
-    flex: 3,
+  sortBtn: {
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    borderRadius: 22,
+    backgroundColor: '#eceff3',
   },
-  currencyCode: {
-    fontSize: 16,
+  sortBtnActive: {
+    backgroundColor: '#E08D3C',
+  },
+  sortText: {
+    color: '#111827',
     fontWeight: '600',
-    color: '#2c3e50',
-  },
-  currencyName: {
     fontSize: 12,
-    color: '#7f8c8d',
+  },
+  sortTextActive: {
+    color: '#fff',
+  },
+  card: {
+    backgroundColor: '#fff',
+    borderRadius: 14,
+    padding: 14,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.08,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  symbol: {
+    fontSize: 16,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  name: {
+    fontSize: 12,
+    color: '#6b7280',
     marginTop: 2,
   },
-  rateText: {
-    flex: 2,
-    textAlign: 'right',
-    fontSize: 15,
-    color: '#e74c3c',
-    fontWeight: '500',
+  rightCol: {
+    alignItems: 'flex-end',
+  },
+  last: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: '#111827',
+  },
+  pill: {
+    marginTop: 4,
+    borderWidth: 1,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    borderRadius: 999,
+  },
+  pillText: {
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  chart: {
+    marginTop: 4,
+    borderRadius: 12,
   },
 });

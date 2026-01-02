@@ -8,7 +8,8 @@ import {
   TextInput, 
   Image,
   SafeAreaView,
-  StatusBar
+  StatusBar,
+  ImageSourcePropType
 } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -24,7 +25,8 @@ type ServiceItem = {
   id: string;
   title: string;
   subtitle: string;
-  icon: string;
+  icon: string | ImageSourcePropType;
+  useImage?: boolean;
   color: string;
   screen: ScreenName;
 };
@@ -36,32 +38,32 @@ const ServicesScreen = () => {
   const services: ServiceItem[] = [
     { 
       id: '1', 
-      title: 'Cours de Devise', 
-      subtitle: 'Taux de change en temps réel',
+      title: t('service.coursDevise.title'), 
+      subtitle: t('service.coursDevise.subtitle'),
       icon: 'attach-money',
       color: '#FF6B6B',
       screen: 'CoursDeDevise'
     },
     { 
       id: '2', 
-      title: 'Cours des Valeurs', 
-      subtitle: 'Marchés financiers',
+      title: t('service.coursDesValeurs.title'), 
+      subtitle: t('service.coursDesValeurs.subtitle'),
       icon: 'show-chart',
       color: '#4ECDC4',
       screen: 'CoursDesValeurs'
     },
     { 
       id: '3', 
-      title: 'Banque Populaire', 
-      subtitle: 'Services bancaires',
+      title: t('service.banquePopulaire.title'), 
+      subtitle: t('service.banquePopulaire.subtitle'),
       icon: 'account-balance',
       color: '#45B7D1',
       screen: 'BanquePopulaire'
     },
     { 
       id: '4', 
-      title: 'Alertes Prix', 
-      subtitle: 'Notifications personnalisées',
+      title: t('service.alertesPrix.title'), 
+      subtitle: t('service.alertesPrix.subtitle'),
       icon: 'notifications',
       color: '#96CEB4',
       screen: 'AlertesPrix'
@@ -94,7 +96,7 @@ const ServicesScreen = () => {
   return (
     <SafeAreaView style={styles.safeArea}>
       <StatusBar barStyle="light-content" backgroundColor="#FF8C00" />
-      <CustomHeader title="Services" />
+      <CustomHeader title={t('servicesTitle')} />
       <View style={styles.container}>
         {/* Services Grid */}
         <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
@@ -106,7 +108,15 @@ const ServicesScreen = () => {
                 onPress={() => handleServicePress(service.screen)}
               >
                 <View style={[styles.iconContainer, { backgroundColor: service.color + '20' }]}>
-                  <Icon name={service.icon as any} size={24} color={service.color} />
+                  {service.useImage ? (
+                    <Image 
+                      source={service.icon as ImageSourcePropType} 
+                      style={styles.logoImage} 
+                      resizeMode="contain"
+                    />
+                  ) : (
+                    <Icon name={service.icon as string} size={24} color={service.color} />
+                  )}
                 </View>
                 <View style={styles.serviceTextContainer}>
                   <Text style={styles.serviceTitle}>{service.title}</Text>
@@ -166,6 +176,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 16,
+    overflow: 'hidden',
+  },
+  logoImage: {
+    width: '100%',
+    height: '100%',
   },
   serviceTitle: {
     fontSize: 16,

@@ -27,6 +27,22 @@ const CoursDeDeviseScreen = () => {
     year: 'numeric'
   });
 
+  const getFlag = (code: string) => {
+    switch ((code || '').toUpperCase()) {
+      case 'USD': return '🇺🇸';
+      case 'EUR': return '🇪🇺';
+      case 'GBP': return '🇬🇧';
+      case 'CAD': return '🇨🇦';
+      case 'JPY': return '🇯🇵';
+      case 'AED': return '🇦🇪';
+      case 'DZD': return '🇩🇿';
+      case 'MAD': return '🇲🇦';
+      case 'TND': return '🇹🇳';
+      case 'XOF': return '🇸🇳'; // one of the major XOF countries
+      default: return '🏳️';
+    }
+  };
+
   return (
     <View style={styles.container}>
       {/* Date */}
@@ -48,7 +64,10 @@ const CoursDeDeviseScreen = () => {
             onPress={() => navigation.navigate('CurrencyChart', { currency: item })}
           >
             <View style={styles.currencyInfo}>
-              <Text style={styles.currencyCode}>{item.code}</Text>
+              <View style={styles.flagAndCode}>
+                <Text style={styles.flag}>{getFlag(item.code)}</Text>
+                <Text style={styles.currencyCode}>{item.code}</Text>
+              </View>
               <Text style={styles.currencyName}>{item.currency}</Text>
             </View>
             <Text style={styles.rateText}>{item.buy}</Text>
@@ -98,6 +117,15 @@ const styles = StyleSheet.create({
   },
   currencyInfo: {
     flex: 3,
+  },
+  flagAndCode: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  flag: {
+    fontSize: 18,
+    marginRight: 6,
   },
   currencyCode: {
     fontSize: 16,
